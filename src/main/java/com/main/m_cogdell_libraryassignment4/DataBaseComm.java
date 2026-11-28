@@ -6,6 +6,8 @@ import java.sql.SQLException;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.ArrayList;
 
 /*
 * Method List for DataBaseComm Class
@@ -381,8 +383,40 @@ public class DataBaseComm {
 //======================================================================================================================
 
     public void closeConnection() throws SQLException {
-        conn.close();
-        System.out.println("Database Connection Closed...");
-    }
+        if(conn != null && !conn.isClosed()){
+            conn.close();
+            System.out.println("Database Connection Closed...");
+        }//end if
+    }// end closeConnection() method
 
-}
+//======================================================================================================================
+
+    public List<Books> searchByTitle(String title) throws SQLException {
+        List<Books> books = new ArrayList<>();
+
+        String titleQuery = "SELECT * FROM Books WHERE Title ILIKE ?";
+        try (PreparedStatement stmt = conn.prepareStatement(titleQuery)) {
+
+            stmt.setString(1, "%" + title + "%");
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Books book = new Books();
+
+                    book.setBookID(rs.getInt("bookID"));
+                    book.setTitle(rs.getString("title"));
+                    book.setAuthorID(rs.getObject("authorID", Integer.class));
+                    book.setGenre(rs.getString("genre"));
+                    book.setPublicationYear(rs.getInt("publicationYear"));
+                    book.setISBN(rs.getString("isbn"));
+                    book.setAvailableCopies(rs.getInt("availableCopies"));
+
+                    books.add(book);
+                }//end while loop
+            }//end try-with-resources
+        }//end try with resources
+
+        return books;
+    }// end searchByTitle method()
+
+}// end Class
