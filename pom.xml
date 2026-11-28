@@ -10,6 +10,21 @@
 
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot parent configuration -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/>
+    </parent>
+    <!--
+        - parent: Allows POM to inherit configuration from Spring Boot's POM
+        - spring-boot-starter-parent
+        - relativePath: Empty value instructs Maven to resolve the parent from a repository rather
+                        than a local parent POM
+    -->
+
+
     <groupId>com.phil0maly</groupId>
     <artifactId>LibraryManagementSystem</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -20,7 +35,28 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Vaadin framework version -->
+        <vaadin.version>24.8.0</vaadin.version>
     </properties>
+
+    <!-- Vaadin dependency version management -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.vaadin</groupId>
+                <artifactId>vaadin-bom</artifactId>
+                <version>${vaadin.version}</version> <!-- references <vaadin.version> -->
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <!--
+        - dependencyManagement: Manages dependency versions without directly adding the libraries
+        - vaadin-bom: Defines compatible versions of Vaadin's libraries (bom: Bill of Materials)
+        - type: Identifies the dependency as a POM rather than a JAR
+        - scope: Imports the BOM's dependency management configuration
+    -->
 
     <!--
         - Added PostgreSQL JDBC dependency
@@ -34,6 +70,24 @@
             <artifactId>postgresql</artifactId>
             <version>42.7.8</version>
         </dependency>
+
+        <!-- Spring Boot web application infrastructure -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!--
+            - provides: embedded Apache Tomcat web server
+            - provides: Spring MVC web infrastructure
+            - provides: JSON serialization and deserialization
+            - provides: HTTP request and response handling
+        -->
+
+        <!-- Vaadin web interface framework -->
+        <dependency>
+            <groupId>com.vaadin</groupId>
+            <artifactId>vaadin-spring-boot-starter</artifactId>
+        </dependency> <!-- Vaadin's UI components, routing, browser comm, Spring Boot Integration-->
     </dependencies>
 
 </project>

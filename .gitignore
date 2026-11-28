@@ -54,3 +54,7 @@ lib/
 
 # Maven-generated build files
 target/
+
+# Vaadin-generated frontend files
+src/main/frontend/generated/
+node_modules/
