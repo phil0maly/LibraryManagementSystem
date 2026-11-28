@@ -1,0 +1,53 @@
+### IntelliJ IDEA ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### IntelliJ Project Settings ###
+.idea/
+*.iml
+
+### Build Artifacts ###
+target/
+*.class
+
+### Sensitive Configuration ###
+.env
+.env.*
+*.local.properties
+
+### Original Assignment Documents ###
+*.pdf
+src/Screenshot_*.jpg
+
+### Windows ###
+Thumbs.db
+
+### Local Dependencies ###
+lib/
+*.jar
