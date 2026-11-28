@@ -1,0 +1,39 @@
+<!-- pom.xml: Establishes the basic Maven project identity
+    - project: The root element
+    - modelVersion: The POM specification
+    - groupID: My project namespace
+    - artifactID: My Application identifier
+    - version: My application's current version
+    - com.phil0maly chosen based on GitHub username -->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.phil0maly</groupId>
+    <artifactId>LibraryManagementSystem</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!--
+        - maven.compiler.release: Targets Java 17 when compiling the source code
+        - project.build.sourceEncoding: Specifies the character encoding for the source files -->
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!--
+        - Added PostgreSQL JDBC dependency
+        - groupID: Identifies the library's publisher or organization
+        - artifactID: Identifies the specific library
+        - version: Specifies which release to use. Selected 42.7.8 to match current (11/28/2026) JDBC Driver.
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.8</version>
+        </dependency>
+    </dependencies>
+
+</project>
