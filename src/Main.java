@@ -1,16 +1,13 @@
-import javafx.application.Application;
-import javafx.stage.Stage;
+import com.main.m_cogdell_libraryassignment4.Borrowings;
+import com.main.m_cogdell_libraryassignment4.DataBaseComm;
+import java.sql.SQLException;
 
-public class Main extends Application{
-    public static void main (String[] args) {
-        launch(args);
-        System.out.println("Hello world!");
+public class Main {
+    public static void main(String[] args) throws SQLException {
+        DataBaseComm db = new DataBaseComm();
+        Borrowings borrow = new Borrowings();
+        db.connect();
+        db.insertPayment();
+        db.closeConnection();
     }
-
-    @Override
-    public void start(Stage stage) throws Exception {
-        stage.show();
-    }
-
-
 }
